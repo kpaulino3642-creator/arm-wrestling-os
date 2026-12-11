@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090909"><title>Admin | Arm Wrestling OS</title><link rel="stylesheet" href="style.css"></head>
+<body class="admin-page"><header class="topbar"><a class="brand" href="index.html"><span class="logo">AW</span><span>ARM WRESTLING <b>OS</b></span></a><a class="admin-link" href="index.html">BACK TO APP ↗</a></header>
+<main class="wrap admin-wrap">
+<section id="login-view" class="login-card"><p class="eyebrow">RESTRICTED ACCESS</p><h1>Admin <em>Login.</em></h1><p class="muted">Sign in to manage your training system.</p><form id="login-form"><label>Username<input id="username" autocomplete="username" required placeholder="Enter username"></label><label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label><p id="login-error" class="error"></p><button class="red-btn full" type="submit">SIGN IN</button></form><p class="hint">First-time demo login: <b>admin</b> / <b>AWadmin2026!</b></p></section>
+<section id="dashboard-view" hidden>
+<div class="section-head"><div><p class="eyebrow">CONTROL CENTER</p><h1>Admin <em>Dashboard.</em></h1></div><button id="logout" class="ghost">LOG OUT</button></div>
+<div class="stats" id="admin-stats"></div>
+<div class="admin-columns">
+<section class="panel"><p class="eyebrow">WORKOUT LIBRARY</p><h2>Manage sessions</h2><form id="add-workout-form" class="stack"><label>Workout name<input id="new-name" required placeholder="e.g. Pronation & Back Pressure"></label><label>Description<input id="new-desc" placeholder="Short session description"></label><label>Exercises (one per line: Name | sets | reps | rest seconds)<textarea id="new-exercises" rows="4" placeholder="Wrist Curls | 3 | 10 | 90&#10;Static Hold | 3 | 20 | 60"></textarea></label><button class="red-btn" type="submit">ADD WORKOUT</button></form><div id="manage-workouts"></div></section>
+<section class="panel"><p class="eyebrow">ACTIVITY</p><h2>Recent sessions</h2><div id="admin-history"></div><button class="ghost full" id="admin-export">EXPORT BACKUP</button><label class="import-label">IMPORT BACKUP<input id="import-file" type="file" accept="application/json"></label></section>
+</div>
+<section class="panel"><p class="eyebrow">ACCOUNT</p><h2>Change admin password</h2><form id="password-form" class="password-form"><label>Current password<input id="old-password" type="password" required></label><label>New password<input id="new-password" type="password" minlength="8" required></label><button class="red-btn" type="submit">UPDATE PASSWORD</button></form><p class="hint">This demo login is stored in this browser only. It does not protect data from someone who can inspect or edit the site files.</p></section>
+</section></main><script src="admin.js"></script></body></html>
