@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<title>Arm Wrestling OS</title>
+<style>
+:root{--bg:#101713;--panel:#18231d;--panel2:#202e26;--line:#2d4034;--text:#edf5ee;--muted:#9caf9f;--green:#9be0ad;--green2:#4da96c;--amber:#f2c879;--red:#f18e85}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#24402e 0,transparent 38%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:86px}
+header{padding:22px 18px 14px;position:sticky;top:0;background:#101713ed;backdrop-filter:blur(16px);z-index:4;border-bottom:1px solid var(--line)}
+.brand{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800}.brand h1{font-size:22px;margin:4px 0 0;letter-spacing:-.7px}.date{font-size:12px;color:var(--muted);text-align:right}
+main{max-width:760px;margin:auto;padding:16px}.hero{padding:19px;border:1px solid #385342;border-radius:20px;background:linear-gradient(135deg,#213c2b,#17241c 75%);margin-bottom:14px}
+.hero .eyebrow{color:#b4edc0}.hero h2{font-size:25px;line-height:1.1;margin:9px 0}.hero p{color:#c2d4c6;margin:0;font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:5px}.section{margin:19px 0 10px;display:flex;justify-content:space-between;align-items:center}.section h3{margin:0;font-size:16px}.pill{font-size:11px;padding:5px 9px;border-radius:30px;background:#263c2d;color:var(--green)}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:12px;padding:11px 13px;background:var(--green);color:#102016;font-weight:800;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}button:active{transform:scale(.98)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.tabs button{white-space:nowrap;padding:9px 12px;font-size:12px}.tabs button.active{background:var(--green);color:#102016}
+.daylist{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{padding:10px 2px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:11px}.day.active{background:#294532;border-color:var(--green);color:var(--green)}.day b{display:block;font-size:13px;margin-bottom:4px}
+.exercise{padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exhead{display:flex;gap:10px;align-items:flex-start}.exhead input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);margin-top:2px}.exname{font-weight:750}.exmeta{font-size:12px;color:var(--muted);margin-top:4px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 0 29px}.fields label{font-size:10px;color:var(--muted)}.fields input{width:100%;margin-top:4px;background:#101913;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:8px;font-size:13px}
+.progress{height:8px;background:#304035;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green2);width:0;transition:.2s}
+.notice{border:1px solid #665637;background:#322a1b;color:#f5dca7;padding:12px;border-radius:13px;font-size:12px;line-height:1.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row.wrap{flex-wrap:wrap}.row input,.row select{max-width:150px;background:#101913;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px}
+textarea{width:100%;min-height:82px;background:#101913;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#101713f2;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:5}.bottom button{background:transparent;color:var(--muted);font-size:11px;padding:7px 9px}.bottom button.active{color:var(--green)}
+.hidden{display:none!important}.bigtime{font-size:42px;font-weight:800;letter-spacing:1px;text-align:center;margin:14px}.center{text-align:center}.empty{color:var(--muted);font-size:13px;padding:18px;text-align:center}
+a{color:var(--green)}
+@media(min-width:650px){main{padding:24px}.hero{padding:25px}.hero h2{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div><div class="eyebrow">PERSONAL PERFORMANCE TRACKER · V2</div><h1>ARM WRESTLING OS</h1></div><div class="date" id="today"></div></div></header>
+<main>
+<section id="dashboard">
+ <div class="hero"><div class="eyebrow">CONSISTENCY BUILDS STRENGTH</div><h2 id="greeting">Train with purpose.</h2><p id="heroText">Your weekly plan, session log, and recovery check — all in one place.</p></div>
+ <div class="grid">
+  <div class="stat"><small>Sessions logged</small><strong id="sessions">0</strong></div>
+  <div class="stat"><small>This week's completion</small><strong id="weekrate">0%</strong></div>
+  <div class="stat"><small>Current streak</small><strong id="streak">0 days</strong></div>
+  <div class="stat"><small>Training days</small><strong>5 / week</strong></div>
+ </div>
+ <div class="section"><h3>Today's session</h3><span class="pill" id="todayTag">TODAY</span></div>
+ <div class="card" id="todayCard"></div>
+ <div class="section"><h3>Weekly overview</h3><span class="muted">Your current split</span></div>
+ <div class="card" id="weekOverview"></div>
+ <div class="section"><h3>Before every session</h3><span class="pill">SAFETY GATE</span></div>
+ <div class="card"><p style="margin:0 0 8px"><b>Warm-up checklist</b></p><label class="row" style="justify-content:flex-start;margin:9px 0"><input type="checkbox" id="warm1"> 5 minutes of easy general movement</label><label class="row" style="justify-content:flex-start;margin:9px 0"><input type="checkbox" id="warm2"> Pain-free wrist, elbow, and shoulder movement</label><label class="row" style="justify-content:flex-start;margin:9px 0"><input type="checkbox" id="warm3"> 2–3 progressively heavier warm-up sets</label><p class="muted" style="font-size:12px;margin:8px 0 0">Warm-up sets should prepare you, not tire you out. Do not use this checklist to push through symptoms.</p></div>
+ <div class="section"><h3>Training principles</h3></div>
+ <div class="notice">Keep heavy work controlled and leave 2–3 good reps in reserve; avoid failure and max attempts. Do not train through shoulder pain, instability, or unusual symptoms. Because of your previous shoulder dislocation, skip heavy side-pressure and heavy shoulder loading until you have been assessed and cleared. Stop immediately if symptoms appear.</div>
+</section>
+
+<section id="workout" class="hidden">
+ <div class="section"><h3>Workout planner</h3><span class="pill">EDITABLE LOG</span></div>
+ <div class="daylist" id="dayPicker"></div>
+ <div class="card" style="margin-top:12px">
+  <div class="row"><div><div class="eyebrow" id="workDayLabel">MONDAY</div><h2 id="workTitle" style="margin:5px 0">Heavy focus</h2></div><span class="pill" id="workType">STRENGTH</span></div>
+  <p class="muted" id="workDescription" style="font-size:13px;line-height:1.5"></p>
+  <div class="row"><span class="muted" style="font-size:12px">Session progress</span><b id="progressLabel">0 / 0</b></div><div class="progress" style="margin:9px 0 4px"><span id="progressBar"></span></div>
+  <div id="exerciseList"></div>
+  <div class="section"><h3>Session notes</h3></div><textarea id="sessionNotes" placeholder="How did the session feel? Any pain, technique notes, or adjustments?"></textarea>
+  <div class="row wrap" style="margin-top:12px"><button onclick="saveSession()">Save session</button><button class="secondary" onclick="resetChecks()">Reset checks</button></div>
+ </div>
+</section>
+
+<section id="history" class="hidden">
+ <div class="section"><h3>Training logbook</h3><span class="pill">ON THIS DEVICE</span></div>
+ <div class="card" id="historyList"><div class="empty">Your saved sessions will appear here.</div></div>
+ <div class="section"><h3>Progress notes</h3></div>
+ <div class="card"><p class="muted" style="font-size:13px">Track the same movement over time. Compare load, reps, effort, and how your joints feel — not just the heaviest weight.</p><div id="exerciseProgress"></div><div class="divider"></div><p class="muted" style="font-size:12px;margin-bottom:6px">Recent training trend</p><div id="trendSummary" class="muted" style="font-size:13px">Save sessions with your actual loads and reps to build your trend.</div></div>
+</section>
+
+<section id="tools" class="hidden">
+ <div class="section"><h3>Training tools</h3><span class="pill">QUICK ACCESS</span></div>
+ <div class="card">
+  <div class="eyebrow">REST TIMER</div><div class="bigtime" id="timer">01:30</div>
+  <div class="row"><button class="secondary" onclick="setTimer(60)">60 sec</button><button class="secondary" onclick="setTimer(90)">90 sec</button><button class="secondary" onclick="setTimer(180)">3 min</button></div>
+  <div class="row" style="margin-top:12px"><button onclick="toggleTimer()" id="timerBtn">Start</button><button class="ghost" onclick="resetTimer()">Reset</button></div>
+ </div>
+ <div class="section"><h3>Readiness check</h3></div>
+ <div class="card">
+  <p class="muted" style="font-size:13px">Before training, rate how ready you feel.</p>
+  <label class="muted">Energy (1–5)</label><input id="energy" type="range" min="1" max="5" value="3" style="width:100%">
+  <label class="muted">Muscle soreness (1–5)</label><input id="soreness" type="range" min="1" max="5" value="2" style="width:100%">
+  <label class="muted">Joint / shoulder discomfort (0–10)</label><input id="discomfort" type="range" min="0" max="10" value="0" style="width:100%">
+  <p id="readinessText" class="notice">Check in honestly before starting. If discomfort is present, do not load the painful movement.</p>
+  <p class="muted" style="font-size:12px">Quick guide: sharp pain, instability, reduced strength, or a feeling that the shoulder may slip = stop the session and seek medical assessment. A readiness score never overrides symptoms.</p>
+  <button class="secondary" onclick="saveReadiness()">Save readiness check</button>
+ </div>
+ <div class="section"><h3>Backup & reminders</h3></div>
+ <div class="card">
+  <p class="muted" style="font-size:13px">Your training history is stored in this browser on this iPhone. Export a backup regularly.</p>
+  <div class="row wrap"><button onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div>
+  <p class="muted" style="font-size:12px;margin-top:14px">For a reliable 2:00 PM alert, add the included weekly calendar reminder file to Apple Calendar. Browser notifications may not fire if this page is closed.</p>
+ </div>
+</section>
+</main>
+<nav class="bottom">
+ <button class="active" data-tab="dashboard" onclick="showTab('dashboard',this)">⌂<br>Home</button>
+ <button data-tab="workout" onclick="showTab('workout',this)">▤<br>Workout</button>
+ <button data-tab="history" onclick="showTab('history',this)">▥<br>Logbook</button>
+ <button data-tab="tools" onclick="showTab('tools',this)">◷<br>Tools</button>
+</nav>
+<script>
+const plan=[
+ {day:"Monday",short:"MON",title:"Heavy Cupping + Side Pressure + Static Holds",type:"HEAVY FOCUS",desc:"Your three December priorities stay together in one session. Work with clean form and controlled effort.",ex:[["Cupping","3 × 6","Heavy but controlled"],["Side pressure","3 × 6","Pain-free, controlled only"],["Static cupping hold","3 × 8–10 sec","Stable wrist position"],["Static side-pressure hold","3 × 5–8 sec","Only if fully pain-free"]]},
+ {day:"Tuesday",short:"TUE",title:"Pronation + Back Pressure + Rising",type:"STRENGTH",desc:"Train the supporting pulling and hand-control components. Keep reps strict.",ex:[["Pronation","3 × 6–10","Controlled"],["Back pressure","3 × 6–10","Strict form"],["Rising","3 × 8–12","No wrist collapse"]]},
+ {day:"Wednesday",short:"WED",title:"Recovery Day",type:"REST",desc:"Recovery is part of the program. No heavy arm-wrestling work today.",ex:[["Rest and recover","—","Sleep, food, hydration"],["Comfort check","—","Notice any shoulder or elbow symptoms"]]},
+ {day:"Thursday",short:"THU",title:"Heavy Cupping + Side Pressure + Static Holds",type:"HEAVY FOCUS",desc:"Second focused session. Adjust load based on recovery from Monday; do not force maximum attempts.",ex:[["Cupping","3 × 6","Heavy but controlled"],["Side pressure","3 × 6","Pain-free, controlled only"],["Static cupping hold","3 × 8–10 sec","Stable wrist position"],["Static side-pressure hold","3 × 5–8 sec","Only if fully pain-free"]]},
+ {day:"Friday",short:"FRI",title:"Shoulder + Triceps + Supination + Fingers",type:"ACCESSORY",desc:"Keep shoulder work light and pain-free. Avoid heavy shoulder pressing.",ex:[["Shoulder stability","2–3 × 12–15","Light, pain-free"],["Triceps extensions","2–3 × 10–12","Controlled"],["Supination","2–3 sets","Controlled"],["Finger curls","2–3 sets","Controlled"]]},
+ {day:"Saturday",short:"SAT",title:"Light Technique + Blood Flow",type:"RECOVERY",desc:"Keep this session easy. Focus on movement quality and circulation, not max effort.",ex:[["Light technique practice","10–15 min","Easy effort"],["Blood-flow work","2–3 easy sets","No grinding or failure"],["Mobility / recovery","5–10 min","Comfortable range only"]]},
+ {day:"Sunday",short:"SUN",title:"Full Rest Day",type:"REST",desc:"Take the day off from training and let your body recover.",ex:[["Full rest","—","No structured training"]]}
+];
+const key='awos_v1';
+let data=JSON.parse(localStorage.getItem(key)||'{"sessions":[],"checks":{},"weights":{},"notes":{},"readiness":[]}');
+let selected=new Date().getDay()===0?6:new Date().getDay()-1;
+let timerSeconds=90, timerLeft=90, timerHandle=null;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(key,JSON.stringify(data))}
+function dateKey(d=new Date()){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
+function showTab(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='dashboard')renderDashboard();if(id==='workout')renderWorkout();if(id==='history')renderHistory()}
+function renderDashboard(){
+ $('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+ const d=(new Date().getDay()+6)%7,p=plan[d],today=dateKey();
+ $('greeting').textContent=p.type==='REST'?'Recovery is training, too.':'Ready to put in the work?';
+ $('heroText').textContent='Today: '+p.title+'. Your planned reminder time is 2:00 PM.';
+ $('todayCard').innerHTML=`<div class="row"><b>${p.title}</b><span class="pill">${p.type}</span></div><p class="muted" style="font-size:12px">${p.desc}</p><button onclick="selected=${d};showTab('workout',document.querySelector('[data-tab=workout]'))">Open today's session</button>`;
+ $('sessions').textContent=data.sessions.length;
+ const weekStart=new Date();weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));weekStart.setHours(0,0,0,0);
+ const logged=data.sessions.filter(s=>new Date(s.date+'T00:00:00')>=weekStart).length;
+ $('weekrate').textContent=Math.min(100,Math.round(logged/5*100))+'%';
+ let streak=0,dt=new Date();while(data.sessions.some(s=>s.date===dateKey(dt))){streak++;dt.setDate(dt.getDate()-1)}
+ $('streak').textContent=streak+' days';
+ $('weekOverview').innerHTML=plan.map((x,i)=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><b>${x.short}</b> <span class="muted">${x.title}</span></span><span class="pill">${x.type}</span></div>`).join('');
+}
+function renderWorkout(){
+ const p=plan[selected];$('workDayLabel').textContent=p.day.toUpperCase();$('workTitle').textContent=p.title;$('workType').textContent=p.type;$('workDescription').textContent=p.desc;
+ $('dayPicker').innerHTML=plan.map((x,i)=>`<button class="day ${i===selected?'active':''}" onclick="selected=${i};renderWorkout()"><b>${x.short}</b>${x.type==='REST'?'REST':'TRAIN'}</button>`).join('');
+ $('exerciseList').innerHTML=p.ex.map((e,i)=>{const id=p.day+'_'+i,checked=!!data.checks[id],w=data.weights[id]||{};return `<div class="exercise"><div class="exhead"><input type="checkbox" ${checked?'checked':''} onchange="data.checks['${id}']=this.checked;persist();updateProgress()"><div><div class="exname">${e[0]}</div><div class="exmeta">${e[1]} · ${e[2]}</div></div></div>${p.type!=='REST'?`<div class="fields"><label>Weight (kg)<input type="number" min="0" step=".5" placeholder="—" value="${w.kg||''}" onchange="setWeight('${id}','kg',this.value)"></label><label>Actual reps / sec<input type="text" placeholder="e.g. 6" value="${w.reps||''}" onchange="setWeight('${id}','reps',this.value)"></label><label>RPE (1–10)<input type="number" min="1" max="10" placeholder="—" value="${w.rpe||''}" onchange="setWeight('${id}','rpe',this.value)"></label></div>`:''}</div>`}).join('');
+ $('sessionNotes').value=data.notes[p.day+'_'+dateKey()]||'';updateProgress();
+}
+function setWeight(id,k,v){data.weights[id]=data.weights[id]||{};data.weights[id][k]=v;persist()}
+function updateProgress(){const p=plan[selected],done=p.ex.filter((e,i)=>data.checks[p.day+'_'+i]).length;$('progressLabel').textContent=done+' / '+p.ex.length;$('progressBar').style.width=(done/p.ex.length*100)+'%'}
+function saveSession(){const p=plan[selected],date=dateKey();data.notes[p.day+'_'+date]=$('sessionNotes').value;const checks=p.ex.map((e,i)=>!!data.checks[p.day+'_'+i]);const existing=data.sessions.findIndex(s=>s.day===p.day&&s.date===date);const record={day:p.day,date,title:p.title,completed:checks.filter(Boolean).length,total:checks.length,notes:data.notes[p.day+'_'+date],weights:p.ex.map((e,i)=>({name:e[0],...(data.weights[p.day+'_'+i]||{})}))};if(existing>=0)data.sessions[existing]=record;else data.sessions.unshift(record);persist();alert('Session saved to your logbook.');renderDashboard()}
+function resetChecks(){plan[selected].ex.forEach((e,i)=>delete data.checks[plan[selected].day+'_'+i]);persist();renderWorkout()}
+function renderHistory(){
+ $('historyList').innerHTML=data.sessions.length?data.sessions.map(s=>`<div style="padding:11px 0;border-bottom:1px solid var(--line)"><div class="row"><b>${s.day} · ${s.date}</b><span class="pill">${s.completed}/${s.total} done</span></div><div class="muted" style="font-size:12px;margin-top:5px">${s.title}</div>${s.notes?`<p class="muted" style="font-size:12px">${s.notes}</p>`:''}</div>`).join(''):'<div class="empty">No sessions saved yet. Complete a workout and tap Save session.</div>';
+ const vals={};Object.values(data.weights).forEach(w=>{if(w.kg) (vals[w.kg]=true)});$('exerciseProgress').innerHTML=Object.keys(data.weights).filter(k=>data.weights[k].kg).length?Object.entries(data.weights).filter(([k,w])=>w.kg).map(([k,w])=>`<div class="row" style="padding:7px 0"><span class="muted">${k.replace(/_\\d+$/,'')}</span><b>${w.kg} kg</b></div>`).join(''):'<div class="empty">Add weights in your workout sessions to see them here.</div>';
+ const recent=data.sessions.slice(0,5);
+ $('trendSummary').textContent=recent.length?`${recent.length} recent saved session(s). Compare the same exercise at the same effort; increase load only when all reps are clean and symptoms-free.`:'Save sessions with actual loads and reps to build your trend.';
+}
+function setTimer(s){timerSeconds=s;timerLeft=s;updateTimer()}
+function updateTimer(){$('timer').textContent=String(Math.floor(timerLeft/60)).padStart(2,'0')+':'+String(timerLeft%60).padStart(2,'0')}
+function toggleTimer(){if(timerHandle){clearInterval(timerHandle);timerHandle=null;$('timerBtn').textContent='Resume'}else{$('timerBtn').textContent='Pause';timerHandle=setInterval(()=>{timerLeft--;updateTimer();if(timerLeft<=0){clearInterval(timerHandle);timerHandle=null;$('timerBtn').textContent='Start';if(navigator.vibrate)navigator.vibrate([250,100,250]);alert('Rest timer complete.')}} ,1000)}}
+function resetTimer(){if(timerHandle)clearInterval(timerHandle);timerHandle=null;timerLeft=timerSeconds;$('timerBtn').textContent='Start';updateTimer()}
+function saveReadiness(){const r={date:dateKey(),energy:$('energy').value,soreness:$('soreness').value,discomfort:$('discomfort').value};data.readiness.unshift(r);persist();$('readinessText').textContent=Number(r.discomfort)>0?'CAUTION: You reported discomfort. Skip painful movements and all heavy shoulder/side-pressure work. If pain is sharp, the joint feels unstable, or symptoms persist, stop and seek medical assessment.':'Readiness check saved. Start gradually, keep 2–3 reps in reserve, and stop if symptoms appear.'}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='arm-wrestling-os-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);persist();renderDashboard();alert('Backup imported.')}catch{alert('That backup file could not be read.')}};r.readAsText(f)}
+renderDashboard();renderWorkout();updateTimer();
+</script>
+</body></html>
